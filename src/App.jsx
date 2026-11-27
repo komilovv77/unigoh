@@ -70,13 +70,20 @@ function Shell({ session }) {
   );
 }
 
-const TABS = ['profile', 'universities', 'applications', 'grant', 'notifications'];
+const ALL_TABS = ['profile', 'universities', 'applications', 'grant', 'notifications'];
 
 function StudentHome({ session }) {
   const { t } = useLang();
   const [tab, setTab] = useState('profile');
   const [notifs, setNotifs] = useState([]);
   const agreement = useAgreement(session.user.id);
+  // The grant tab is shown only while the platform admin has it switched on
+  const [grantVisible, setGrantVisible] = useState(false);
+  useEffect(() => {
+    supabase.from('grant_settings').select('visible').maybeSingle()
+      .then(({ data }) => setGrantVisible(!!data?.visible));
+  }, []);
+  const TABS = ALL_TABS.filter((id) => id !== 'grant' || grantVisible);
 
   const loadNotifs = useCallback(async () => {
     const { data } = await supabase.from('notifications').select('*')
