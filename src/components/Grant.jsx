@@ -383,7 +383,7 @@ function printLetter(el, code) {
   const w = window.open('', '_blank');
   if (!w) return;
   const styles = [...document.querySelectorAll('link[rel="stylesheet"], style')].map((n) => n.outerHTML).join('');
-  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>UniGoh — ${code}</title>${styles}
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>UniGoh — ${String(code || '').replace(/[&<>"]/g, '')}</title>${styles}
     <style>body{background:#fff;margin:0;padding:24px}.letter{box-shadow:none!important;max-width:800px;margin:0 auto}@media print{body{padding:0}}</style>
     </head><body>${el.outerHTML}</body></html>`);
   w.document.close();
